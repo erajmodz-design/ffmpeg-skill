@@ -1300,7 +1300,9 @@ def main() -> int:
             # stopped at the first unreadable file; the dry run already named every one via join.
             proc = run([require_tool("ffprobe"), "-v", "error", "-show_entries", "stream=codec_type",
                         "-of", "csv=p=0", src], quiet=True, check=False)
-            kinds = {line.strip() for line in (proc.stdout or "").splitlines() if line.strip()}
+            # csv=p=0 appends a field per side-data entry (an ICC profile, a display matrix):
+            # a Remotion render prints "video,", so the kind is the first field, not the line
+            kinds = {line.split(",", 1)[0].strip() for line in (proc.stdout or "").splitlines() if line.strip()}
             if proc.returncode != 0 or not kinds & {"audio", "video"}:
                 first = ((proc.stderr or "").strip().splitlines() or ["no audio or video stream"])[-1]
                 problems.append({"index": i, "path": src, "reason": f"unreadable: {first}"})

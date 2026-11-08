@@ -49,3 +49,10 @@ our own assets.
 ## Before starting an edit, ask only what is missing
 Platform (Reels / Shorts / VK), length, the voice-over or script, the accent colour if the user
 has a preference (otherwise choose one and say so), and the user's channel name for the end card.
+
+## Working with the owner ("Думай" rule)
+When a request is beyond what the tools here can do well (e.g. emotional voice from a text
+description, cloning without a good sample, a missing service or key), say so plainly in one
+short message that starts with **«Думай»**, name what exactly is missing, and stop. Do not chain
+workarounds that produce a weaker result. The owner prefers to find the solution himself
+(an app, a site, a service) and bring it back.

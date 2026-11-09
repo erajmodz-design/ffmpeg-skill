@@ -6,6 +6,16 @@
 
 (nothing yet)
 
+## 3.1.8
+
+_Automated release: version and notes generated from pull requests merged since 3.1.7._
+
+- Merge pull request #1 from erajmodz-design/ccr-0a70b969-pz0lvi
+- chore: add CLAUDE.md as cross-session memory for the owner's sessions
+- chore: add the owner's "Думай" rule to the montage-style skill
+- chore: add the owner's montage-style skill for agent sessions
+- fix: accept silent clips whose stream carries side data in input preflight
+
 ## 3.1.7
 
 _Automated release: version and notes generated from pull requests merged since 3.1.6._

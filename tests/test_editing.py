@@ -1684,6 +1684,29 @@ class EditingTests(MediaFixtures):
                                 "--json", "-o", d / "clean.wav").stdout)
         self.assertEqual(doc["skipped"], [])
 
+    def test_join_and_render_accept_a_silent_clip_whose_stream_carries_side_data(self):
+        """A Remotion render (an ICC profile) or a silent phone clip (a display matrix) carries
+        stream side data, and ffprobe's csv=p=0 then prints "video," for its codec_type. The
+        readability preflight in join.py and render.py compared the whole line, so a silent clip
+        like that was refused as "unreadable: no audio or video stream"; the kind is the first field."""
+        d = OUT / "join_side_data"
+        d.mkdir(exist_ok=True)
+        plain = d / "plain.mp4"
+        sh("ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=gray:s=64x48:r=30:d=1",
+           "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", plain)
+        rotated = d / "rotated.mp4"
+        sh("ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-display_rotation:v:0", "90", "-i", plain, "-c", "copy", rotated)
+        kinds = sh("ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", rotated).stdout.split()
+        self.assertEqual(kinds, ["video,"], "the fixture must reproduce the side-data field")
+        doc = json.loads(script("join.py", rotated, plain, "--transition", "none", "-o", d / "joined.mp4",
+                                "--overwrite", "--json").stdout)
+        self.assertEqual((doc["status"], doc["clips"], doc["verified"]), ("completed", 2, True), doc)
+        project = d / "project.json"
+        project.write_text(json.dumps({"output": str(d / "rendered.mp4"), "transition": {"type": "none"}, "clips": [{"src": str(rotated)}, {"src": str(plain)}]}),
+                           encoding="utf-8")
+        doc = json.loads(script("render.py", project, "--overwrite", "--json").stdout)
+        self.assertEqual(doc["status"], "completed", doc)
+
     def test_join_warns_on_short_segments_and_duplicates(self):
         """A segment shorter than 2 frames (audio-only: 0.05 s) and a path listed twice used to
         join as verified with nothing said. Both are warnings, not refusals (repeating a clip can

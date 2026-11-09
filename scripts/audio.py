@@ -121,7 +121,9 @@ def preflight_beds(args: argparse.Namespace) -> List[Dict[str, Any]]:
         else:
             proc = run([ffprobe, "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", path],
                        quiet=True, check=False)
-            kinds = {line.strip() for line in (proc.stdout or "").splitlines() if line.strip()}
+            # csv=p=0 appends a field per side-data entry (an ICC profile, a display matrix):
+            # a Remotion render prints "video,", so the kind is the first field, not the line
+            kinds = {line.split(",", 1)[0].strip() for line in (proc.stdout or "").splitlines() if line.strip()}
             if proc.returncode != 0 or not kinds:
                 reason = "unreadable: " + ((proc.stderr or "").strip().splitlines() or ["no streams"])[-1]
             elif "audio" not in kinds:

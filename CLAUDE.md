@@ -33,10 +33,14 @@ Loaded automatically at the start of every session. Keep it short; update it whe
   white flashes. Anime-news format: one news item per card, 2-3 s each, -14 LUFS.
 
 ## Environment (cloud, rebuilt from the setup script)
+- The owner dislikes the Piper Russian voice: prefer no voice, kinetic words + SFX. "Мем" = real funny pictures:
+  ask the owner for them (Flickr, Wikimedia, Rawpixel are blocked here).
 - Installed by the setup script: FFmpeg, yt-dlp, faster-whisper, whisper.cpp + `ggml-base.bin`
   (`/opt/whisper.cpp`), Piper + Russian voices (`/opt/piper`), OmniVoice (VoiceStudio engine,
   non-commercial weights), PyTorch + Real-ESRGAN anime (`/opt/esrgan`), Remotion, HyperFrames,
-  find-skills, remotion-best-practices, graphify, Vercel agent-skills.
+  find-skills, remotion-best-practices, graphify, Vercel agent-skills, earshot (+ engine), HyperFrames skills
+  (hyperframes, -cli, -registry, motion-doctrine, reverse-any-video, captions-overlay), kinetic-typography,
+  remotion-captions, ad-creative-video, brand-promo-video-generator, blender-modeling, OpenCV.
 - MCP: **context7** (docs) and **21st** (UI components + video tools; key in env secrets).
 - Network: Hugging Face, Instagram, YouTube (search works; downloads hit a bot check), skills.sh,
   context7. Env var `NODE_USE_ENV_PROXY=1` is needed for Node fetches (e.g. `npx skills find`).
@@ -46,4 +50,7 @@ Loaded automatically at the start of every session. Keep it short; update it whe
 ## Done so far (for context)
 - Fix merged into branch: silent clips with stream side data accepted by join/render/audio (PR #1).
 - Made: anime-news Remotion template, Black Clover S2 VK cover, ERAJ EDITZ 3D avatar, a Gojo edit
-  copying a reference reel's effects frame by frame.
+  copying a reference reel's effects frame by frame; call intro with swapped avatars; NEOFLIX Inside Ads promo and
+  VK end screen (scripts and the owner's feedback in eraj-edits `tools/neoflix/README.md`).
+- Owner's second channel **NEOFLIX** (Telegram "NEOFLIX | ANIME", private: link always "в описании"; VK Video "NEOFLIX").
+  Brand neon purple/magenta, crescent "C" logo.
